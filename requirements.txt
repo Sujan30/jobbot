@@ -1,0 +1,7 @@
+requests
+python-dotenv
+pdfminer.six
+python-docx
+jinja2
+openai
+playwright

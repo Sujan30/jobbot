@@ -1,0 +1,113 @@
+%% templates/resume.tex
+%% JobBot Tailored Resume Template
+%% Jinja2 delimiters: \VAR{var}, \BLOCK{tag}, \#{comment}
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\begin{document}
+
+%% ---- CONTACT ----
+\BLOCK{set contact_lines = sections.get('CONTACT', [])}
+\begin{center}
+  {\LARGE\bfseries \VAR{contact_lines[0] if contact_lines else 'Your Name'}}\\[4pt]
+  \BLOCK{for line in contact_lines[1:]}
+    \VAR{line} \quad
+  \BLOCK{endfor}
+\end{center}
+
+\vspace{4pt}
+
+%% ---- SUMMARY ----
+\BLOCK{if sections.get('SUMMARY')}
+\section*{Summary}
+\BLOCK{for line in sections['SUMMARY']}
+\BLOCK{if line.strip()}
+\VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+%% ---- EDUCATION ----
+\BLOCK{if sections.get('EDUCATION')}
+\section*{Education}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=2pt]
+\BLOCK{for line in sections['EDUCATION']}
+\BLOCK{if line.strip()}
+  \item \VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+%% ---- EXPERIENCE ----
+\BLOCK{if sections.get('EXPERIENCE')}
+\section*{Experience}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=2pt]
+\BLOCK{for line in sections['EXPERIENCE']}
+\BLOCK{if line.strip()}
+  \item \VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+%% ---- PROJECTS ----
+\BLOCK{if sections.get('PROJECTS')}
+\section*{Projects}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=2pt]
+\BLOCK{for line in sections['PROJECTS']}
+\BLOCK{if line.strip()}
+  \item \VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+%% ---- SKILLS ----
+\BLOCK{if sections.get('SKILLS')}
+\section*{Skills}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=2pt]
+\BLOCK{for line in sections['SKILLS']}
+\BLOCK{if line.strip()}
+  \item \VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+%% ---- CERTIFICATIONS ----
+\BLOCK{if sections.get('CERTIFICATIONS')}
+\section*{Certifications}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=2pt]
+\BLOCK{for line in sections['CERTIFICATIONS']}
+\BLOCK{if line.strip()}
+  \item \VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+%% ---- GENERAL (fallback for unrecognized sections) ----
+\BLOCK{if sections.get('GENERAL') and sections['GENERAL'] | reject('equalto', '') | list}
+\vspace{8pt}
+\BLOCK{for line in sections['GENERAL']}
+\BLOCK{if line.strip()}
+\VAR{line}
+\BLOCK{endif}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+\end{document}
