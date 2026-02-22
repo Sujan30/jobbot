@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+
+# Runtime database
+data/jobbot.sqlite
+data/jobbot.sqlite-wal
+data/jobbot.sqlite-shm
+
+# Base resume (personal file, not for version control)
+data/resume.pdf
+data/resume.docx
+
+# Generated artifacts
+artifacts/resumes/
+artifacts/receipts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Editor / tool config
+.claude/

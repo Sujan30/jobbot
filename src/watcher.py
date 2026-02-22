@@ -74,6 +74,7 @@ def parse_jobs(markdown: str) -> list[dict]:
         return []
 
     link_re = re.compile(r"\[([^\]]*)\]\((https?://[^\)]+)\)")
+    href_re = re.compile(r'href=["\']?(https?://[^\s"\'<>]+)', re.IGNORECASE)
 
     for line in lines[header_idx + 2:]:
         if "|" not in line:
@@ -94,8 +95,11 @@ def parse_jobs(markdown: str) -> list[dict]:
         role = _clean_cell(role_raw)
 
         match = link_re.search(link_cell)
+        href_match = href_re.search(link_cell)
         if match:
             apply_url = match.group(2)
+        elif href_match:
+            apply_url = href_match.group(1)
         elif link_cell.startswith("http"):
             apply_url = link_cell
         else:
